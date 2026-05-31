@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adarsh // Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Scanline overlay -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="nav-logo">
+      <span class="prompt">~</span><span class="nav-name">adarsh</span><span class="blink">_</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">./about</a></li>
+      <li><a href="#projects">./projects</a></li>
+      <li><a href="#skills">./skills</a></li>
+      <li><a href="#contact">./contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">&#9776;</button>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="terminal-window">
+        <div class="terminal-bar">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+          <span class="terminal-title">bash — adarsh@portfolio:~</span>
+        </div>
+        <div class="terminal-body">
+          <p class="t-line"><span class="prompt">$</span> whoami</p>
+          <p class="t-output hero-name">Adarsh</p>
+          <p class="t-line"><span class="prompt">$</span> cat about.txt</p>
+          <p class="t-output hero-sub" id="typed-text"></p>
+          <p class="t-line"><span class="prompt">$</span> ls ./skills</p>
+          <p class="t-output">
+            <span class="tag">ESP32</span>
+            <span class="tag">Power Electronics</span>
+            <span class="tag">FreeRTOS</span>
+            <span class="tag">Embedded C</span>
+            <span class="tag">Python</span>
+            <span class="tag">PCB Design</span>
+          </p>
+          <p class="t-line"><span class="prompt">$</span> <span class="blink">▮</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">scroll<br>↓</div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title"><span class="prompt">//</span> about</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm an <strong>Embedded Systems & Power Electronics Engineer</strong> who loves
+            turning schematics into real, working hardware. My projects span from
+            microcontroller firmware and RTOS-based systems to switching converters and
+            signal conditioning circuits.
+          </p>
+          <p>
+            I enjoy bridging the gap between hardware and software — writing the firmware
+            that makes the hardware do exactly what it should.
+          </p>
+          <div class="status-bar">
+            <span class="status-dot"></span>
+            <span>Currently working on: ESP32-based SEPIC digital power supply</span>
+          </div>
+        </div>
+        <div class="about-stats">
+          <div class="stat-card">
+            <span class="stat-num" data-target="5">0</span>
+            <span class="stat-label">Projects</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" data-target="3">0</span>
+            <span class="stat-label">MCUs</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" data-target="2">0</span>
+            <span class="stat-label">Years Building</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="section section-dark" id="projects">
+    <div class="container">
+      <h2 class="section-title"><span class="prompt">//</span> projects</h2>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">all</button>
+        <button class="filter-btn" data-filter="hardware">hardware</button>
+        <button class="filter-btn" data-filter="software">software</button>
+        <button class="filter-btn" data-filter="firmware">firmware</button>
+      </div>
+      <div class="projects-grid" id="projects-grid">
+
+        <!-- PROJECT CARDS — edit these to add your own projects -->
+        <article class="project-card" data-category="hardware firmware">
+          <div class="project-header">
+            <span class="project-tag">hardware</span>
+            <span class="project-tag">firmware</span>
+          </div>
+          <h3 class="project-title">ESP32 Digital SEPIC PSU</h3>
+          <p class="project-desc">
+            Buck-boost SEPIC converter with closed-loop voltage regulation, FreeRTOS
+            firmware, LEDC PWM control, and ST7735 TFT display. Operates in CCM &amp; DCM.
+          </p>
+          <div class="project-tech">
+            <code>ESP32</code><code>FreeRTOS</code><code>SEPIC</code><code>C</code>
+          </div>
+          <div class="project-footer">
+            <a href="#" class="project-link">view project →</a>
+            <a href="https://github.com" class="project-link" target="_blank">github →</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="firmware software">
+          <div class="project-header">
+            <span class="project-tag">firmware</span>
+            <span class="project-tag">software</span>
+          </div>
+          <h3 class="project-title">RTOS Task Scheduler Demo</h3>
+          <p class="project-desc">
+            Demonstration of FreeRTOS task priorities, semaphores, and queues on
+            ESP32. Includes UART logging and hardware timer integration.
+          </p>
+          <div class="project-tech">
+            <code>ESP32</code><code>FreeRTOS</code><code>UART</code>
+          </div>
+          <div class="project-footer">
+            <a href="#" class="project-link">view project →</a>
+            <a href="https://github.com" class="project-link" target="_blank">github →</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="software">
+          <div class="project-header">
+            <span class="project-tag">software</span>
+          </div>
+          <h3 class="project-title">ReportLab PDF Generator</h3>
+          <p class="project-desc">
+            Python-based technical document generator using ReportLab. Creates
+            multi-page PDF reports with circuit diagrams, data tables, and code listings.
+          </p>
+          <div class="project-tech">
+            <code>Python</code><code>ReportLab</code><code>PDF</code>
+          </div>
+          <div class="project-footer">
+            <a href="#" class="project-link">view project →</a>
+            <a href="https://github.com" class="project-link" target="_blank">github →</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="hardware">
+          <div class="project-header">
+            <span class="project-tag">hardware</span>
+          </div>
+          <h3 class="project-title">Gate Drive &amp; Deadband Circuit</h3>
+          <p class="project-desc">
+            MOSFET gate drive design with programmable deadband logic for IRFZ44N.
+            Prevents shoot-through in synchronous topologies.
+          </p>
+          <div class="project-tech">
+            <code>IRFZ44N</code><code>Gate Drive</code><code>PCB</code>
+          </div>
+          <div class="project-footer">
+            <a href="#" class="project-link">view project →</a>
+          </div>
+        </article>
+
+        <!-- ADD MORE PROJECT CARDS HERE (copy one of the above blocks) -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section" id="skills">
+    <div class="container">
+      <h2 class="section-title"><span class="prompt">//</span> skills</h2>
+      <div class="skills-grid">
+
+        <div class="skill-group">
+          <h3 class="skill-group-title">Hardware</h3>
+          <ul class="skill-list">
+            <li>Power Electronics (SEPIC, Buck, Boost)</li>
+            <li>PCB Design &amp; Layout</li>
+            <li>MOSFET Gate Drive Design</li>
+            <li>Analog Signal Conditioning</li>
+            <li>Oscilloscope / Logic Analyzer</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3 class="skill-group-title">Firmware</h3>
+          <ul class="skill-list">
+            <li>Embedded C / C++</li>
+            <li>FreeRTOS (Tasks, Semaphores, Queues)</li>
+            <li>ESP32 Peripherals (LEDC, PCNT, SPI)</li>
+            <li>PID &amp; Control Loops</li>
+            <li>Arduino / ESP-IDF</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3 class="skill-group-title">Software</h3>
+          <ul class="skill-list">
+            <li>Python</li>
+            <li>ReportLab / PDF Generation</li>
+            <li>Data Analysis &amp; Plotting</li>
+            <li>Git &amp; Version Control</li>
+            <li>Linux / Bash</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section section-dark" id="contact">
+    <div class="container">
+      <h2 class="section-title"><span class="prompt">//</span> contact</h2>
+      <div class="contact-terminal">
+        <div class="terminal-window">
+          <div class="terminal-bar">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="terminal-title">bash — contact</span>
+          </div>
+          <div class="terminal-body contact-body">
+            <p class="t-line"><span class="prompt">$</span> cat contact.json</p>
+            <pre class="t-output contact-json">{
+  "email"    : "<a href="mailto:you@email.com">you@email.com</a>",
+  "github"   : "<a href="https://github.com" target="_blank">github.com/yourusername</a>",
+  "linkedin" : "<a href="https://linkedin.com" target="_blank">linkedin.com/in/yourprofile</a>",
+  "location" : "Ajmer, Rajasthan, IN"
+}</pre>
+            <p class="t-line"><span class="prompt">$</span> <span class="blink">▮</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p><span class="prompt">~</span> built with HTML/CSS/JS · deployed on Netlify · <span id="year"></span></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESP32 SEPIC PSU // Adarsh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .project-page { max-width: 820px; margin: 0 auto; padding: 100px 2rem 4rem; }
+    .project-hero-title { font-size: 2rem; color: var(--green); margin-bottom: 0.5rem; }
+    .project-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0 2rem; }
+    .meta-item { font-size: 12px; color: var(--text-dim); }
+    .meta-item span { color: var(--green); margin-right: 4px; }
+    .project-section { margin: 2.5rem 0; }
+    .project-section h2 { font-size: 1rem; color: var(--amber); text-transform: uppercase;
+      letter-spacing: 0.1em; margin-bottom: 1rem; padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border); }
+    .project-section p { font-family: var(--font-sans); color: var(--text); line-height: 1.75;
+      margin-bottom: 0.75rem; font-size: 14px; }
+    .project-section ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .project-section ul li { font-family: var(--font-sans); font-size: 14px; color: var(--text-dim);
+      padding-left: 1.25rem; position: relative; }
+    .project-section ul li::before { content: '▸'; position: absolute; left: 0; color: var(--green-dim); }
+    .back-link { display: inline-block; margin-bottom: 2rem; color: var(--text-dim); font-size: 13px; }
+    .back-link:hover { color: var(--green); }
+    .img-placeholder {
+      width: 100%;
+      height: 220px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 12px;
+      margin: 1rem 0;
+      background: var(--bg-card);
+    }
+  </style>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <div class="nav-logo">
+      <span class="prompt">~</span><span class="nav-name">adarsh</span><span class="blink">_</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">./about</a></li>
+      <li><a href="../index.html#projects">./projects</a></li>
+      <li><a href="../index.html#skills">./skills</a></li>
+      <li><a href="../index.html#contact">./contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="project-page">
+    <a href="../index.html#projects" class="back-link">← back to projects</a>
+
+    <h1 class="project-hero-title">ESP32 Digital SEPIC Power Supply</h1>
+    <p style="color: var(--text-dim); font-size: 13px;">
+      A closed-loop digital power supply using ESP32 and SEPIC topology.
+    </p>
+
+    <div class="project-meta">
+      <div class="meta-item"><span>//</span> Category: Hardware + Firmware</div>
+      <div class="meta-item"><span>//</span> MCU: ESP32</div>
+      <div class="meta-item"><span>//</span> RTOS: FreeRTOS</div>
+      <div class="meta-item"><span>//</span> Display: ST7735 TFT</div>
+    </div>
+
+    <!-- Replace these placeholders with real images -->
+    <div class="img-placeholder">[ schematic / PCB photo goes here ]</div>
+
+    <div class="project-section">
+      <h2>Overview</h2>
+      <p>
+        A digitally-controlled SEPIC converter that regulates output voltage via closed-loop
+        PWM control from an ESP32. The system operates in both CCM and DCM modes, with
+        real-time telemetry displayed on an SPI TFT screen.
+      </p>
+    </div>
+
+    <div class="project-section">
+      <h2>Key Features</h2>
+      <ul>
+        <li>SEPIC topology — output voltage can be above or below input</li>
+        <li>LEDC peripheral for high-resolution PWM generation</li>
+        <li>FreeRTOS tasks for control loop, display, and serial logging</li>
+        <li>PCNT hardware encoder for duty-cycle feedback</li>
+        <li>EMA filtering on ADC readings for smooth control</li>
+        <li>IRFZ44N MOSFET with gate drive deadband protection</li>
+        <li>Real-time voltage, current, and duty-cycle on ST7735 TFT</li>
+      </ul>
+    </div>
+
+    <div class="project-section">
+      <h2>Tech Stack</h2>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <code>ESP32</code><code>FreeRTOS</code><code>C</code>
+        <code>SEPIC</code><code>LEDC PWM</code><code>SPI</code><code>ST7735</code>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>Resources</h2>
+      <p>
+        <a href="https://github.com" target="_blank">View source on GitHub →</a>
+      </p>
+      <!-- Add links to your PDF report here when ready -->
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p><span class="prompt">~</span> Adarsh · <span id="year"></span></p>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
